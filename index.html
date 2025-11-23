@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blossom Bloom - Flower Shop</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --primary: #f06292;
+      --primary-dark: #e0487b;
+      --accent: #81c784;
+      --text: #333;
+      --muted: #777;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition: all 0.25s ease;
+      --nav-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 247, 251, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span {
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.98rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cart-btn {
+      position: relative;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: #ffe4f0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .cart-btn:hover {
+      background: #ffd2e6;
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid #ffd3e3;
+      background: #fff7fb;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 19px;
+      height: 2px;
+      border-radius: 999px;
+      background: #ee5c90;
+      transition: var(--transition);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(3.5px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      transform: translateY(-3.5px) rotate(-45deg);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: calc(var(--nav-height) + 2rem);
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 480px;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 20px rgba(240, 98, 146, 0.3);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(240, 98, 146, 0.4);
+    }
+
+    .btn-outline {
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      border: 1px solid #ffcde2;
+      font-weight: 500;
+      font-size: 0.94rem;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: #ffe9f3;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta span strong {
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+    }
+
+    .hero-main-image {
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 4px solid #ffe0ee;
+    }
+
+    .hero-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-tag span {
+      font-size: 1.1rem;
+    }
+
+    .scroll-indicator {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .scroll-indicator span {
+      font-size: 1rem;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      to {
+        transform: translateY(4px);
+      }
+    }
+
+    /* Shop */
+    .shop-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      align-items: center;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      background: #ffe9f3;
+      color: #b04b76;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .shop-search {
+      position: relative;
+      max-width: 260px;
+      width: 100%;
+    }
+
+    .shop-search input {
+      width: 100%;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffcfe4;
+      outline: none;
+      font-size: 0.85rem;
+      padding-right: 2.2rem;
+    }
+
+    .shop-search span {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.8rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.13);
+    }
+
+    .product-image {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+      max-height: 180px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      min-height: 2.3em;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      gap: 0.6rem;
+    }
+
+    .product-price {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .product-price span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.1rem;
+    }
+
+    .btn-add {
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: #ffe4f0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b4426f;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: #ffcee3;
+    }
+
+    .badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: #fff8e1;
+      color: #d39200;
+    }
+
+    /* Featured */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .featured-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .featured-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 1.2rem;
+    }
+
+    .featured-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .featured-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .featured-tag {
+      font-size: 0.75rem;
+      color: #fff;
+      background: var(--accent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 0.25rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .about-item {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.8rem;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .about-item span {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      font-size: 0.9rem;
+    }
+
+    .about-image {
+      border-radius: 1.7rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 4px solid #e8f5e9;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+    }
+
+    .testimonial-role {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .testimonial-stars {
+      color: #ffb400;
+      font-size: 0.9rem;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, #ffe3f0, #fff7fb);
+      border-radius: 1.6rem;
+      padding: 2.4rem 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .newsletter h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .newsletter p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffc7dd;
+      outline: none;
+      font-size: 0.85rem;
+    }
+
+    .newsletter-btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .newsletter-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-form {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.8rem;
+      border: 1px solid #ffd0e3;
+      outline: none;
+      font-size: 0.86rem;
+      resize: vertical;
+      min-height: 44px;
+    }
+
+    .form-textarea {
+      min-height: 100px;
+    }
+
+    .error-text {
+      font-size: 0.75rem;
+      color: #e53935;
+      margin-top: 0.1rem;
+      display: none;
+    }
+
+    .form-input.error,
+    .form-textarea.error {
+      border-color: #e53935;
+      background: #ffebee;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .contact-info strong {
+      color: var(--text);
+    }
+
+    .contact-info p span {
+      display: inline-block;
+      width: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #fde7f1;
+      padding: 2.2rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-logo {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-text {
+      color: var(--muted);
+    }
+
+    .footer-title {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-dark);
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Cart Panel */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      z-index: 80;
+    }
+
+    .cart-overlay.active {
+      display: block;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 330px;
+      max-width: 90%;
+      height: 100%;
+      background: #ffffff;
+      box-shadow: -10px 0 25px rgba(0, 0, 0, 0.2);
+      z-index: 90;
+      transform: translateX(100%);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-panel.active {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 1rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .cart-header h3 {
+      font-size: 1.1rem;
+    }
+
+    .cart-close-btn {
+      background: transparent;
+      font-size: 1.2rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0.4rem;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .cart-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+    }
+
+    .cart-item-price {
+      color: var(--muted);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid #ffd4e5;
+      background: #fff7fb;
+      font-size: 0.85rem;
+    }
+
+    .cart-remove {
+      background: transparent;
+      font-size: 0.7rem;
+      color: #e53935;
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      padding: 0.85rem 1rem 1.1rem;
+      border-top: 1px solid #f1f1f1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .cart-checkout {
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: #2e7d32;
+      color: #fff;
+      padding: 0.7rem 1.3rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Fade-in animation for sections */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 2rem;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .featured-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .newsletter {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        padding: 1rem 1.5rem 1.4rem;
+        background: #fff7fb;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+        border-bottom: 1px solid #ffd6e6;
+        transition: max-height 0.25s ease;
+        max-height: 0;
+        overflow: hidden;
+      }
+
+      .nav-links.open {
+        max-height: 260px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-wrapper {
+        order: -1;
+      }
+
+      .shop-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .shop-search {
+        max-width: 100%;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-list {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast -->
+  <div class="toast" id="toast">Item added to cart</div>
+
+  <!-- Cart Overlay + Panel -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="cart-checkout" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <span>🌸</span> Blossom Bloom
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="cart-btn" id="cartOpenBtn">
+            🛒 Cart
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner fade-section">
+        <div class="hero-text">
+          <h1>Fresh <span>Flowers</span> Delivered with Love</h1>
+          <p>
+            Surprise your favorite people with hand-crafted bouquets, lush indoor plants,
+            and curated floral gifts, delivered the same day in your city.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" data-scroll="#shop">Shop Now</button>
+            <button class="btn-outline" data-scroll="#featured">View Collections</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Same-day</strong> delivery</span>
+            <span><strong>1000+</strong> happy customers</span>
+          </div>
+          <div class="scroll-indicator" data-scroll="#shop">
+            Scroll to shop <span>⬇</span>
+          </div>
+        </div>
+        <div class="hero-image-wrapper">
+          <div class="hero-main-image">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+              alt="Beautiful pink and white flowers"
+            />
+          </div>
+          <div class="hero-tag">
+            <span>💐</span> Curated by expert florists
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop">
+      <div class="container fade-section">
+        <h2 class="section-title">Shop Our Flowers</h2>
+        <p class="section-subtitle">
+          Choose from bouquets, indoor plants, and floral gift boxes – all fresh, all gorgeous.
+        </p>
+
+        <div class="shop-controls">
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="bouquet">Bouquets</button>
+            <button class="filter-btn" data-category="indoor">Indoor Plants</button>
+            <button class="filter-btn" data-category="gift">Gift Boxes</button>
+          </div>
+          <div class="shop-search">
+            <input type="text" id="searchInput" placeholder="Search flowers..." />
+            <span>🔍</span>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured / Collections -->
+    <section id="featured">
+      <div class="container fade-section">
+        <h2 class="section-title">Featured Collections</h2>
+        <p class="section-subtitle">
+          Our most-loved arrangements, perfect for birthdays, anniversaries, and just-because moments.
+        </p>
+
+        <div class="featured-grid">
+          <div class="featured-card">
+            <img
+              src="https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=400&q=80"
+              alt="Pastel bouquet"
+            />
+            <div>
+              <h4>Pastel Dream Bouquet</h4>
+              <p>Soft pinks, whites, and lilacs for a dreamy surprise.</p>
+              <span class="featured-tag">Best Seller</span>
+            </div>
+          </div>
+          <div class="featured-card">
+            <img
+              src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=80"
+              alt="Roses bouquet"
+            />
+            <div>
+              <h4>Classic Red Romance</h4>
+              <p>Iconic red roses wrapped in premium paper.</p>
+              <span class="featured-tag">Romantic</span>
+            </div>
+          </div>
+          <div class="featured-card">
+            <img
+              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&q=80"
+              alt="Indoor plant"
+            />
+            <div>
+              <h4>Green Corner Set</h4>
+              <p>Three easy-care plants to refresh your space.</p>
+              <span class="featured-tag">New</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container fade-section">
+        <h2 class="section-title">About Blossom Bloom</h2>
+        <p class="section-subtitle">
+          We believe flowers are tiny pieces of happiness. So we treat each stem with love.
+        </p>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Blossom Bloom is a boutique flower studio that handcrafts every bouquet with care.
+              From sourcing fresh stems daily to designing unique arrangements for every order,
+              our florists make sure your flowers speak louder than words.
+            </p>
+            <p>
+              We offer same-day delivery across the city and specially curated subscriptions
+              for homes, offices, and cafés that want a little floral magic every week.
+            </p>
+            <div class="about-list">
+              <div class="about-item">
+                <span>Fresh & Handpicked</span>
+                Direct from trusted growers every morning.
+              </div>
+              <div class="about-item">
+                <span>Fast Delivery</span>
+                Same-day delivery on orders placed before 4 PM.
+              </div>
+              <div class="about-item">
+                <span>Eco Packaging</span>
+                Recyclable wraps & minimal plastic use.
+              </div>
+            </div>
+          </div>
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1487020530383-c62abe4f9345?auto=format&fit=crop&w=800&q=80"
+              alt="Florist arranging flowers"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <div class="container fade-section">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">
+          Real stories from people who turned ordinary days into special ones with flowers.
+        </p>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>
+              “The bouquet looked even better than the photos. It made my mom’s birthday so special!”
+            </p>
+            <div class="testimonial-name">Ananya Sharma</div>
+            <div class="testimonial-role">Birthday Surprise</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>
+              “Love their weekly flower subscription – my living room has never looked this fresh.”
+            </p>
+            <div class="testimonial-name">Rahul Mehta</div>
+            <div class="testimonial-role">Home Subscription</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★☆</div>
+            <p>
+              “Prompt delivery and beautiful packaging. Highly recommend for any celebration!”
+            </p>
+            <div class="testimonial-name">Sara Thomas</div>
+            <div class="testimonial-role">Anniversary Gift</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section>
+      <div class="container fade-section">
+        <div class="newsletter">
+          <div>
+            <h3>Stay in Full Bloom</h3>
+            <p>
+              Join our newsletter to get early access to new collections, special discounts,
+              and flower care tips directly in your inbox.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              class="newsletter-input"
+              id="newsletterEmail"
+              placeholder="Enter your email"
+            />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container fade-section">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">
+          Have a custom request or event decor in mind? Tell us your floral dreams and we’ll bring them to life.
+        </p>
+
+        <div class="contact-grid">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="name">Name</label>
+              <input type="text" id="name" class="form-input" />
+              <div class="error-text" id="error-name">Please enter your name.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" id="email" class="form-input" />
+              <div class="error-text" id="error-email">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <input type="text" id="subject" class="form-input" />
+              <div class="error-text" id="error-subject">Please enter a subject.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-textarea"></textarea>
+              <div class="error-text" id="error-message">Please enter a message.</div>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; text-align: center;">
+              Send Message
+            </button>
+          </form>
+          <div class="contact-info">
+            <p><strong>Visit our studio</strong></p>
+            <p>
+              <span>📍</span> Blossom Bloom Studio, Rose Street,<br />
+              Lakeside Avenue, Your City, 123456
+            </p>
+            <p><span>📞</span> +91-98765-43210</p>
+            <p><span>✉️</span> hello@blossombloom.com</p>
+            <p>
+              <strong>Working hours</strong><br />
+              Mon – Sun: 9:00 AM – 8:00 PM
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">🌸 Blossom Bloom</div>
+          <p class="footer-text">
+            Curating fresh flowers and thoughtful arrangements that make every day feel like spring.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Follow Us</div>
+          <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Blossom Bloom. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Product data with DIRECT image URLs
+    const products = [
+      {
+        id: 1,
+        name: "Pastel Peony Bouquet",
+        description: "Soft pink peonies with white roses and eucalyptus.",
+        price: 1399,
+        category: "bouquet",
+        badge: "New",
+        image:
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 2,
+        name: "Sunshine Yellow Mix",
+        description: "Yellow blooms to brighten anyone's day.",
+        price: 1199,
+        category: "bouquet",
+        badge: "Best Seller",
+        image:
+          "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 3,
+        name: "Classic Red Roses",
+        description: "12 long-stemmed red roses in premium wrap.",
+        price: 1599,
+        category: "bouquet",
+        badge: "Romantic",
+        image:
+          "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 4,
+        name: "Lavender Dreams Box",
+        description: "Lavender, roses, and baby’s breath in a keepsake box.",
+        price: 1799,
+        category: "gift",
+        badge: "Limited",
+        image:
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 5,
+        name: "Mini Desk Succulent",
+        description: "Tiny succulent in pastel ceramic pot.",
+        price: 499,
+        category: "indoor",
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 6,
+        name: "Monstera Deliciosa",
+        description: "Statement indoor plant in jute-wrapped pot.",
+        price: 1299,
+        category: "indoor",
+        badge: "Trending",
+        image:
+          "https://images.unsplash.com/photo-1524592541626-cd3cb6b7c9b5?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 7,
+        name: "Blush Gift Basket",
+        description: "Flowers, chocolates, and scented candle set.",
+        price: 1999,
+        category: "gift",
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 8,
+        name: "White & Green Harmony",
+        description: "White roses and lush greenery in glass vase.",
+        price: 1499,
+        category: "bouquet",
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1497032205916-ac775f0649ae?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 9,
+        name: "Desk Friendly Snake Plant",
+        description: "Low-maintenance plant for office and home.",
+        price: 899,
+        category: "indoor",
+        badge: "",
+        image:
+          "https://images.unsplash.com/photo-1498864624206-0f4a6e9a8f54?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: 10,
+        name: "Pink Surprise Box",
+        description: "Pink roses with macarons in a gift box.",
+        price: 1899,
+        category: "gift",
+        badge: "Popular",
+        image:
+          "https://images.unsplash.com/photo-1519744346363-dc63c0c14bf0?auto=format&fit=crop&w=800&q=80",
+      },
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    let currentCategory = "all";
+    let searchTerm = "";
+
+    function renderProducts() {
+      productGrid.innerHTML = "";
+      const filtered = products.filter((p) => {
+        const matchCategory =
+          currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = p.name
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase());
+        return matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML =
+          "<p style='grid-column: 1 / -1; text-align:center; color:#777; font-size:0.9rem;'>No products found. Try a different search.</p>";
+        return;
+      }
+
+      filtered.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const badgeHtml = product.badge
+          ? `<div class="badge">${product.badge}</div>`
+          : "";
+
+        card.innerHTML = `
+          ${badgeHtml}
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div class="product-name">${product.name}</div>
+          <div class="product-desc">${product.description}</div>
+          <div class="product-footer">
+            <div class="product-price">₹${product.price}<span>/ bouquet</span></div>
+            <button class="btn-add" data-id="${product.id}">Add to Cart</button>
+          </div>
+        `;
+
+        productGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderProducts();
+    });
+
+    // Cart Logic
+    const cart = [];
+    const cartCountEl = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartOpenBtn = document.getElementById("cartOpenBtn");
+    const cartCloseBtn = document.getElementById("cartCloseBtn");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = count;
+    }
+
+    function updateCartTotal() {
+      const total = cart.reduce(
+        (sum, item) => sum + item.quantity * item.price,
+        0
+      );
+      cartTotalEl.textContent = "₹" + total;
+    }
+
+    function renderCart() {
+      cartItemsEl.innerHTML = "";
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML =
+          '<div class="cart-empty">Your cart is empty. Add some flowers! 🌸</div>';
+        updateCartTotal();
+        return;
+      }
+
+      cart.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div class="cart-item-main">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">₹${item.price} x ${item.quantity}</div>
+          </div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" data-action="decrease" data-id="${item.id}">-</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" data-action="increase" data-id="${item.id}">+</button>
+            <button class="cart-remove" data-action="remove" data-id="${item.id}">Remove</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(div);
+      });
+
+      updateCartTotal();
+    }
+
+    function addToCart(id) {
+      const product = products.find((p) => p.id === id);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          quantity: 1,
+        });
+      }
+
+      updateCartCount();
+      renderCart();
+      showToast("Added to cart 🌸");
+    }
+
+    function openCart() {
+      cartOverlay.classList.add("active");
+      cartPanel.classList.add("active");
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove("active");
+      cartPanel.classList.remove("active");
+    }
+
+    // Event delegation for Add to Cart buttons
+    productGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-add");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      addToCart(id);
+    });
+
+    // Cart panel controls
+    cartOpenBtn.addEventListener("click", openCart);
+    cartCloseBtn.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    cartItemsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+      const itemIndex = cart.findIndex((i) => i.id === id);
+      if (itemIndex === -1) return;
+
+      if (action === "increase") {
+        cart[itemIndex].quantity += 1;
+      } else if (action === "decrease") {
+        cart[itemIndex].quantity -= 1;
+        if (cart[itemIndex].quantity <= 0) {
+          cart.splice(itemIndex, 1);
+        }
+      } else if (action === "remove") {
+        cart.splice(itemIndex, 1);
+      }
+
+      updateCartCount();
+      renderCart();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("Your cart is empty.");
+        return;
+      }
+      alert("Thank you for your purchase! 💐");
+    });
+
+    // Navbar and smooth scroll
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const scrollTriggers = document.querySelectorAll("[data-scroll]");
+    const hamburger = document.getElementById("hamburger");
+    const navLinksContainer = document.getElementById("navLinks");
+
+    function smoothScroll(target) {
+      const el = document.querySelector(target);
+      if (!el) return;
+      const offset = 70;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = link.getAttribute("href");
+        smoothScroll(target);
+        navLinksContainer.classList.remove("open");
+        hamburger.classList.remove("active");
+      });
+    });
+
+    scrollTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.scroll;
+        smoothScroll(target);
+      });
+    });
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navLinksContainer.classList.toggle("open");
+    });
+
+    // Newsletter validation
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterEmail = document.getElementById("newsletterEmail");
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    newsletterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = newsletterEmail.value.trim();
+      if (!isValidEmail(email)) {
+        showToast("Please enter a valid email.");
+        return;
+      }
+      showToast("Thank you for subscribing! 🌷");
+      newsletterEmail.value = "";
+    });
+
+    // Contact form validation
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fields = ["name", "email", "subject", "message"];
+      let valid = true;
+
+      fields.forEach((field) => {
+        const input = document.getElementById(field);
+        const errorEl = document.getElementById("error-" + field);
+        input.classList.remove("error");
+        errorEl.style.display = "none";
+
+        const value = input.value.trim();
+        if (!value || (field === "email" && !isValidEmail(value))) {
+          valid = false;
+          input.classList.add("error");
+          errorEl.style.display = "block";
+        }
+      });
+
+      if (!valid) return;
+
+      showToast("Message sent! We'll get back soon 💌");
+      contactForm.reset();
+    });
+
+    // Fade-in sections on scroll
+    const fadeSections = document.querySelectorAll(".fade-section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    fadeSections.forEach((section) => observer.observe(section));
+
+    // Initial render
+    renderProducts();
+    renderCart();
+    updateCartCount();
+  </script>
+</body>
+</html>
